@@ -93,9 +93,13 @@ test('hero workspace, services, workflow studio and simulation respond to input'
     await expect(page.getByText(/Simulated: illustrative data/)).toBeVisible()
   }
 
-  // Services grid: six live cards, each linking to its service.
+  // Services studio: selecting a node updates the inspector.
   const grid = page.locator('section[aria-labelledby="services-title"]')
-  await expect(grid.getByRole('link')).toHaveCount(6)
+  await grid
+    .getByRole('button', { name: 'Service 6: System Integration' })
+    .filter({ visible: true })
+    .click()
+  await expect(grid.getByText('Inspector · service 06')).toBeVisible()
 
   // Workflow Studio: select a node, run the scripted test, demo-only deploy.
   const studio = page.locator('section[aria-labelledby="studio-title"]')
@@ -109,7 +113,12 @@ test('hero workspace, services, workflow studio and simulation respond to input'
   await studio.getByRole('button', { name: 'Deploy' }).click()
   await expect(studio.getByRole('status')).toContainText('demo only')
 
-  await grid.getByRole('link', { name: /System Integration/ }).click()
+  await page.goto('/')
+  await grid
+    .getByRole('button', { name: 'Service 6: System Integration' })
+    .filter({ visible: true })
+    .click()
+  await grid.getByRole('link', { name: /View service/ }).click()
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page).toHaveURL('/services/system-integration')
 

@@ -4,7 +4,7 @@ import { site } from '@/config/site'
 import { organisationJsonLd } from '@/lib/seo'
 import { Principles } from './Principles'
 import { ProcessPipeline } from './ProcessPipeline'
-import { ServicesGrid } from './ServicesGrid'
+import { ServicesStudio } from './ServicesStudio'
 import { WorkflowStudio } from './studio/WorkflowStudio'
 import { HeroWorkspace } from './workspace/HeroWorkspace'
 
@@ -17,7 +17,7 @@ export default function HomePage() {
         jsonLd={{ ...organisationJsonLd(), '@id': `${site.url}/#organisation` }}
       />
       <HeroWorkspace />
-      <ServicesGrid />
+      <ServicesStudio />
       <WorkflowStudio />
       <ProcessPipeline />
       <Principles />
