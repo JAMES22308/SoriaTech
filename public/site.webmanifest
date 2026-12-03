@@ -1,0 +1,14 @@
+{
+  "name": "Soria Tech",
+  "short_name": "Soria Tech",
+  "description": "Intelligent technology. Real business impact.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#080F1E",
+  "theme_color": "#080F1E",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/icons/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icons/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

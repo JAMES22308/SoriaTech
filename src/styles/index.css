@@ -1,0 +1,315 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* Map design tokens onto Tailwind utilities (bg-bg, text-fg-2, border-line …) */
+@theme inline {
+  --color-bg: var(--st-bg);
+  --color-bg-2: var(--st-bg-2);
+  --color-surface: var(--st-surface);
+  --color-surface-2: var(--st-surface-2);
+  --color-line: var(--st-line);
+  --color-line-soft: var(--st-line-soft);
+  --color-accent: var(--st-accent);
+  --color-accent-deep: var(--st-accent-deep);
+  --color-accent-soft: var(--st-accent-soft);
+  --color-fg: var(--st-fg);
+  --color-fg-2: var(--st-fg-2);
+  --color-fg-3: var(--st-fg-3);
+  --color-on-accent: var(--st-on-accent);
+  --color-danger: var(--st-danger);
+  --color-success: var(--st-success);
+  --color-blue: var(--st-blue);
+  --color-blue-deep: var(--st-blue-deep);
+  --color-violet: var(--st-violet);
+  --color-amber: var(--st-amber);
+  --color-coral: var(--st-coral);
+  --color-live: var(--st-live);
+  --color-node: var(--st-node);
+  --color-node-line: var(--st-node-line);
+
+  --font-display: var(--st-font-display);
+  --font-sans: var(--st-font-body);
+  --font-mono: var(--st-font-mono);
+
+  --text-hero: var(--st-text-hero);
+  --text-4xl: var(--st-text-4xl);
+  --text-3xl: var(--st-text-3xl);
+  --text-2xl: var(--st-text-2xl);
+  --text-xl: var(--st-text-xl);
+  --text-lg: var(--st-text-lg);
+
+  --radius-sm: var(--st-radius-sm);
+  --radius-md: var(--st-radius-md);
+  --radius-lg: var(--st-radius-lg);
+
+  --shadow-1: var(--st-shadow-1);
+  --shadow-2: var(--st-shadow-2);
+  --shadow-glow: var(--st-shadow-glow);
+
+  --ease-out: var(--st-ease-out);
+  --ease-in-out: var(--st-ease-in-out);
+}
+
+/* ---------------- Base ---------------- */
+
+@layer base {
+  html {
+    background: var(--st-bg);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--st-bg);
+    color: var(--st-fg);
+    font-family: var(--st-font-body);
+    font-size: var(--st-text-base);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--st-font-display);
+    letter-spacing: var(--st-tracking-snug);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--st-accent);
+    color: var(--st-on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--st-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Headings focused after navigation shouldn't show a ring */
+  [tabindex='-1']:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+/* ---------------- Utilities ---------------- */
+
+@utility container-st {
+  width: 100%;
+  max-width: calc(var(--st-container) + var(--st-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--st-gutter);
+}
+
+@utility section-y {
+  padding-block: var(--st-space-section);
+}
+
+@utility eyebrow {
+  font-family: var(--st-font-mono);
+  font-size: var(--st-text-xs);
+  font-weight: 500;
+  letter-spacing: var(--st-tracking-label);
+  text-transform: uppercase;
+  color: var(--st-accent);
+}
+
+@utility text-balance-tight {
+  letter-spacing: var(--st-tracking-tight);
+  text-wrap: balance;
+}
+
+/* Faint engineering grid used behind key sections */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(36 50 69 / 35%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(36 50 69 / 35%) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+
+/* ---------------- Hero ambient animation ---------------- */
+
+@keyframes st-flow {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+
+@keyframes st-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes st-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.st-flow-path {
+  stroke-dasharray: 6 234;
+  animation: st-flow var(--st-dur-ambient) linear infinite;
+}
+
+.st-drift {
+  animation: st-drift 14s var(--st-ease-in-out) infinite;
+}
+
+.st-node-pulse {
+  animation: st-pulse 4.5s ease-in-out infinite;
+}
+
+@keyframes st-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.st-engine .st-spin-slow,
+.st-engine .st-spin-rev {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: st-spin 9s linear infinite;
+}
+.st-engine .st-spin-rev {
+  animation-duration: 6s;
+  animation-direction: reverse;
+}
+
+/* Glowing "core" node card in the hero workspace */
+.st-core-node {
+  border-color: rgb(96 165 250 / 85%);
+  box-shadow:
+    0 0 0 1px rgb(59 130 246 / 45%),
+    0 0 28px rgb(59 130 246 / 45%),
+    0 0 70px rgb(59 130 246 / 22%),
+    inset 0 0 24px rgb(59 130 246 / 18%);
+  animation: st-core-glow 4s ease-in-out infinite;
+}
+@keyframes st-core-glow {
+  50% {
+    box-shadow:
+      0 0 0 1px rgb(59 130 246 / 60%),
+      0 0 38px rgb(59 130 246 / 60%),
+      0 0 90px rgb(59 130 246 / 28%),
+      inset 0 0 28px rgb(59 130 246 / 24%);
+  }
+}
+
+/* Pause decorative motion when the hero is off-screen (set by IntersectionObserver) */
+[data-paused='true'] .st-engine *,
+[data-paused='true'] .st-core-node,
+[data-paused='true'] .st-flow-path,
+[data-paused='true'] .st-drift,
+[data-paused='true'] .st-node-pulse {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .st-flow-path {
+    stroke-dasharray: none;
+    opacity: 0.25;
+  }
+}
+
+/* ---------------- Long-form content (articles, privacy) ---------------- */
+
+.prose-st {
+  color: var(--st-fg-2);
+  font-size: var(--st-text-lg);
+  line-height: 1.75;
+}
+.prose-st > * + * {
+  margin-top: 1.25em;
+}
+.prose-st h2 {
+  margin-top: 2.2em;
+  color: var(--st-fg);
+  font-size: var(--st-text-2xl);
+  font-weight: 600;
+}
+.prose-st h3 {
+  margin-top: 1.8em;
+  color: var(--st-fg);
+  font-size: var(--st-text-xl);
+  font-weight: 600;
+}
+.prose-st strong {
+  color: var(--st-fg);
+  font-weight: 600;
+}
+.prose-st a {
+  color: var(--st-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-st ul,
+.prose-st ol {
+  padding-left: 1.25em;
+}
+.prose-st ul {
+  list-style: disc;
+}
+.prose-st ol {
+  list-style: decimal;
+}
+.prose-st li + li {
+  margin-top: 0.4em;
+}
+.prose-st li::marker {
+  color: var(--st-fg-3);
+}
+.prose-st blockquote {
+  border-left: 2px solid var(--st-accent);
+  padding-left: 1.25em;
+  color: var(--st-fg);
+}
+.prose-st code {
+  border: 1px solid var(--st-line);
+  border-radius: 4px;
+  background: var(--st-surface);
+  padding: 0.1em 0.35em;
+  font-family: var(--st-font-mono);
+  font-size: 0.875em;
+}
+.prose-st pre {
+  overflow-x: auto;
+  border: 1px solid var(--st-line);
+  border-radius: var(--st-radius-md);
+  background: var(--st-surface);
+  padding: 1.25em;
+}
+.prose-st pre code {
+  border: 0;
+  background: none;
+  padding: 0;
+}

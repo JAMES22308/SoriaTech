@@ -1,0 +1,96 @@
+/* ==========================================================
+   SORIA TECH DESIGN TOKENS
+   The single source of truth for colour, type, spacing,
+   elevation, radius and motion. Tailwind utilities map onto
+   these in index.css (@theme), so a value changed here
+   updates the whole site.
+========================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Colour: brand palette ---- */
+  --st-bg: #080f1e; /* primary background */
+  --st-bg-2: #0d1728; /* secondary background */
+  --st-surface: #111c2d; /* elevated surfaces */
+  --st-surface-2: #16233a; /* hover / raised */
+  --st-line: #243245; /* borders */
+  --st-line-soft: rgb(36 50 69 / 55%);
+  --st-accent: #42e8d5; /* turquoise */
+  --st-accent-deep: #1fb5a6; /* emblem back strand */
+  --st-accent-soft: rgb(66 232 213 / 10%);
+  --st-accent-glow: rgb(66 232 213 / 28%);
+  --st-fg: #f8fafc; /* primary text */
+  --st-fg-2: #94a3b8; /* secondary text */
+  --st-fg-3: #8291a7; /* tertiary text, AA on bg */
+  --st-on-accent: #04121a;
+
+  /* ---- Workspace category colours (node types in the product-style UI) ---- */
+  --st-blue: #38bdf8; /* focused / primary node glow */
+  --st-blue-deep: #3b82f6;
+  --st-violet: #a78bfa; /* AI */
+  --st-amber: #f5b83d; /* tools */
+  --st-coral: #ff7a5c; /* actions, guardrails */
+  --st-live: #34d399; /* live / running status */
+  --st-node: rgb(13 22 34 / 88%); /* node card fill */
+  --st-node-line: #26364a; /* node card border */
+  --st-danger: #ff8a8a;
+  --st-success: #5eead4;
+
+  /* ---- Typography ---- */
+  --st-font-display:
+    'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --st-font-body: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --st-font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+
+  /* Fluid type: min @ 375px, max @ 1440px */
+  --st-text-xs: 0.75rem;
+  --st-text-sm: 0.875rem;
+  --st-text-base: 1rem;
+  --st-text-lg: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --st-text-xl: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --st-text-2xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --st-text-3xl: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
+  --st-text-4xl: clamp(2.25rem, 1.7rem + 2.6vw, 3.75rem);
+  --st-text-hero: clamp(2.5rem, 1.55rem + 3.6vw, 4.6rem);
+
+  --st-tracking-tight: -0.035em;
+  --st-tracking-snug: -0.015em;
+  --st-tracking-label: 0.14em;
+
+  /* ---- Spacing (4px base) ---- */
+  --st-space-1: 0.25rem;
+  --st-space-2: 0.5rem;
+  --st-space-3: 0.75rem;
+  --st-space-4: 1rem;
+  --st-space-6: 1.5rem;
+  --st-space-8: 2rem;
+  --st-space-12: 3rem;
+  --st-space-16: 4rem;
+  --st-space-section: clamp(5rem, 3.5rem + 6vw, 9.5rem);
+  --st-gutter: clamp(1.25rem, 0.75rem + 2.2vw, 2.5rem);
+  --st-container: 76rem;
+
+  /* ---- Radius (kept tight: precise, not bubbly) ---- */
+  --st-radius-sm: 6px;
+  --st-radius-md: 10px;
+  --st-radius-lg: 16px;
+  --st-radius-pill: 999px;
+
+  /* ---- Elevation ---- */
+  --st-shadow-1: 0 1px 0 rgb(255 255 255 / 3%) inset, 0 1px 2px rgb(0 0 0 / 30%);
+  --st-shadow-2: 0 1px 0 rgb(255 255 255 / 4%) inset, 0 12px 32px -12px rgb(0 0 0 / 60%);
+  --st-shadow-glow: 0 0 0 1px rgb(66 232 213 / 35%), 0 10px 40px -10px var(--st-accent-glow);
+
+  /* ---- Motion ---- */
+  --st-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --st-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --st-dur-micro: 180ms; /* hovers, focus, toggles */
+  --st-dur-content: 400ms; /* reveals, page transitions */
+  --st-dur-ambient: 18s; /* background drift */
+
+  /* ---- Layers ---- */
+  --st-z-header: 40;
+  --st-z-menu: 50;
+  --st-z-skip: 60;
+}

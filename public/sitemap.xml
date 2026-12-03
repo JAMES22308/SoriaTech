@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Update this list when pages, services, work items or articles are added. See docs/DEPLOYMENT.md. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.soriatech.co.nz/</loc><lastmod>2026-12-03</lastmod><priority>1.0</priority></url>
+  <url><loc>https://www.soriatech.co.nz/about</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.soriatech.co.nz/services</loc><lastmod>2026-12-03</lastmod><priority>0.9</priority></url>
+  <url><loc>https://www.soriatech.co.nz/services/software-engineering</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.soriatech.co.nz/services/artificial-intelligence</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.soriatech.co.nz/services/intelligent-automation</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.soriatech.co.nz/services/technology-consulting</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.soriatech.co.nz/services/digital-transformation</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.soriatech.co.nz/services/system-integration</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.soriatech.co.nz/solutions</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.soriatech.co.nz/work</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.soriatech.co.nz/work/document-intake-assistant</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.soriatech.co.nz/work/private-knowledge-assistant</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.soriatech.co.nz/work/workflow-automation-engine</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.soriatech.co.nz/work/operations-dashboard</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.soriatech.co.nz/insights</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.soriatech.co.nz/contact</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.soriatech.co.nz/privacy</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+</urlset>
