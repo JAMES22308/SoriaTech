@@ -5,14 +5,13 @@ Every result below was actually executed.
 
 ## Automated checks
 
-| Check                                | Command             | Result                                                |
-| ------------------------------------ | ------------------- | ----------------------------------------------------- |
-| TypeScript (strict)                  | `npm run typecheck` | Pass, 0 errors                                        |
-| ESLint (incl. jsx-a11y, React Hooks) | `npm run lint`      | Pass, 0 errors, 0 warnings                            |
-| Unit and component tests             | `npm test`          | **26 / 26 passed** (6 files)                          |
-| End-to-end tests                     | `npm run test:e2e`  | **40 passed, 2 skipped** (desktop + Pixel 7 projects) |
-| Production build                     | `npm run build`     | Pass                                                  |
-| Dependency audit                     | `npm audit`         | 0 vulnerabilities                                     |
+| Check                                | Command            | Result                                                |
+| ------------------------------------ | ------------------ | ----------------------------------------------------- |
+| ESLint (incl. jsx-a11y, React Hooks) | `npm run lint`     | Pass, 0 errors, 0 warnings                            |
+| Unit and component tests             | `npm test`         | **26 / 26 passed** (6 files)                          |
+| End-to-end tests                     | `npm run test:e2e` | **40 passed, 2 skipped** (desktop + Pixel 7 projects) |
+| Production build                     | `npm run build`    | Pass                                                  |
+| Dependency audit                     | `npm audit`        | 0 vulnerabilities                                     |
 
 The 2 skips are by design: the desktop-navigation test only runs in the
 desktop project and the mobile-menu test only in the mobile project.
@@ -78,7 +77,7 @@ during QA:
   `requestIdleCallback` in Safari).
 - Screen reader testing was automated (axe, roles and names) and has not
   been done manually with VoiceOver or NVDA.
-- The live contact flow (`api/contact.ts` → email) has not been tested
+- The live contact flow (`api/contact.js` → email) has not been tested
   because no email provider is configured. The browser side of the success
   path is covered by unit tests.
 - Lighthouse was run locally, not against a deployed site.

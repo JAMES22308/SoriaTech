@@ -2,18 +2,16 @@
 
 ## Stack
 
-React 19 · TypeScript 6 (strict) · Vite 8 · Tailwind CSS 4 · Motion for React ·
+React 19 · JavaScript (JSX) · Vite 8 · Tailwind CSS 4 · Motion for React ·
 React Router 8 · Lucide icons · Vitest + Testing Library · Playwright + axe ·
 ESLint 9 · Prettier. Fonts (Space Grotesk, Inter) are self-hosted via Fontsource.
 
-Versions chosen for compatibility: TypeScript is pinned to 6.0 because
-typescript-eslint does not yet support TypeScript 7, and ESLint is pinned to 9
-because `eslint-plugin-jsx-a11y` does not yet support ESLint 10.
+Versions chosen for compatibility: ESLint is pinned to 9 because `eslint-plugin-jsx-a11y` does not yet support ESLint 10.
 
 ## Folder structure
 
 ```text
-api/contact.ts              Server function for enquiries (Vercel), inactive until configured
+api/contact.js              Server function for enquiries (Vercel), inactive until configured
 public/                     Static assets: brand/, icons/, images/, robots.txt, sitemap.xml, manifest
 scripts/                    Brand image generator
 src/
@@ -27,7 +25,7 @@ src/
     ui/                     Button, Badge, Accordion, SectionHeading
     canvas/                 NetworkField and ParticleWave background canvases
     visuals/                Bespoke animated service diagrams (one per service)
-  config/site.ts            Single source of business information
+  config/site.js            Single source of business information
   content/                  Typed business content + Markdown articles
   features/<page>/          One folder per page, with page-specific components
     home/workspace/         Hero "AI workspace": node graph, tool rail, minimap, telemetry
@@ -51,13 +49,13 @@ spacing step, radius, shadow and motion timing as CSS custom properties.
 Contact details that are not confirmed are `null` and are simply not rendered.
 
 **Routing and code splitting.** Every page is a lazy route
-(`src/app/routes.ts`). Desktop navigation preloads a page on hover or focus.
+(`src/app/routes.js`). Desktop navigation preloads a page on hover or focus.
 Page transitions are enter-only: exit animations were removed after testing
 showed they could stall navigation while a lazy page was loading.
 
 **Motion system.** `LazyMotion` with the `m` component keeps the initial
 bundle small; animation features load asynchronously. Shared timing lives in
-`components/motion/variants.ts`. `MotionConfig reducedMotion="user"` plus a
+`components/motion/variants.js`. `MotionConfig reducedMotion="user"` plus a
 global CSS rule honour `prefers-reduced-motion`. Every looping animation
 pauses when off-screen (IntersectionObserver / `useInView`) or when the tab
 is hidden.

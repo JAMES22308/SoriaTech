@@ -38,12 +38,12 @@ The form never pretends to send. To turn on real delivery:
 1. Create a Resend account, verify your sending domain (it adds DNS records).
 2. Set the server variables above and `VITE_CONTACT_ENDPOINT=/api/contact`.
 3. Redeploy, submit a test enquiry and confirm it arrives.
-4. Recommended: replace the in-memory rate limit in `api/contact.ts` with a
+4. Recommended: replace the in-memory rate limit in `api/contact.js` with a
    shared store (for example Upstash Redis), and consider adding Cloudflare
    Turnstile. The form already has a honeypot field.
 
 Another provider (Postmark, SES, a CRM webhook) only needs the `fetch` call
-in `api/contact.ts` changed.
+in `api/contact.js` changed.
 
 ## Other static hosts
 
