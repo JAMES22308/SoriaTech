@@ -201,7 +201,7 @@ export function ServicesStudio() {
                         type="button"
                         onClick={() => select(i)}
                         aria-pressed={on}
-                        className={`flex w-full items-center gap-2 rounded-md border px-2 py-1.5 text-left text-[11.5px] transition-colors ${on ? 'text-fg' : 'border-[#1d3338] bg-[#0b1a1f] text-fg-2 hover:text-fg'}`}
+                        className={`flex h-[2.625rem] w-full items-center gap-2 rounded-md border px-2 py-1.5 text-left text-[11.5px] transition-colors ${on ? 'text-fg' : 'border-[#1d3338] bg-[#0b1a1f] text-fg-2 hover:text-fg'}`}
                         style={
                           on
                             ? {
