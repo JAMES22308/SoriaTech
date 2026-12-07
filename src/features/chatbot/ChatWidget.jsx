@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useRef, useState } from 'react'
 import { MessageCircle, X } from 'lucide-react'
 
 // The panel (and the site knowledge it carries) loads on first open.
@@ -10,39 +10,16 @@ const GREETING = {
   content:
     "Kia ora! I'm the Soria Tech assistant. Ask me about our services, or tell me what you're trying to fix and I'll point you to the right page.",
 }
-const STORAGE_KEY = 'soria-chat'
-
-function initialChat() {
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? 'null')
-    if (Array.isArray(saved?.messages) && saved.messages.length) {
-      return { messages: saved.messages, offline: saved.offline === true, pending: false }
-    }
-  } catch {
-    // Private mode or corrupted storage: start fresh.
-  }
-  return { messages: [GREETING], offline: false, pending: false }
-}
+// The conversation lives only in memory: it carries over while visitors move
+// between pages, and a refresh starts a new chat. Nothing is stored.
+const newChat = () => ({ messages: [GREETING], offline: false, pending: false })
 
 /** Floating chat button (bottom right) and the chat panel it opens. */
 export function ChatWidget() {
   const [open, setOpen] = useState(false)
-  const [chat, setChat] = useState(initialChat)
+  const [chat, setChat] = useState(newChat)
   const buttonRef = useRef(null)
   const panelId = 'site-chat'
-
-  // Keep the conversation for this browser tab (it survives reloads).
-  useEffect(() => {
-    if (chat.pending) return
-    try {
-      sessionStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify({ messages: chat.messages.slice(-30), offline: chat.offline }),
-      )
-    } catch {
-      // Storage full or blocked: the chat still works for this page view.
-    }
-  }, [chat])
 
   const close = () => {
     setOpen(false)
