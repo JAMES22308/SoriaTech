@@ -5,7 +5,7 @@
 Placeholders are deliberately hidden or clearly marked until confirmed.
 
 - [ ] **Domain**: confirm `soriatech.co.nz` (or other) and update `VITE_SITE_URL`, robots.txt and sitemap.xml
-- [ ] **Public email address**: `site.email` in `src/config/site.ts` (currently hidden)
+- [ ] **Public email address**: `site.email` in `src/config/site.js` (currently hidden)
 - [ ] **Phone number** (optional): `site.phone`
 - [ ] **Legal / trading name and NZBN**: `site.legalName`, `site.nzbn` (shown in the footer when set)
 - [ ] **Social profiles**: `site.social` (e.g. LinkedIn), only once live

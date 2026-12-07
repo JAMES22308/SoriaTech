@@ -3,36 +3,46 @@ import jsxA11y from 'eslint-plugin-jsx-a11y'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import globals from 'globals'
-import tseslint from 'typescript-eslint'
 
-export default tseslint.config(
+export default [
   { ignores: ['dist', 'coverage', 'playwright-report', 'test-results'] },
   {
-    files: ['**/*.{ts,tsx}'],
-    extends: [js.configs.recommended, ...tseslint.configs.strict],
-    languageOptions: { ecmaVersion: 2023, globals: globals.browser },
+    files: ['**/*.{js,jsx,mjs}'],
+    ...js.configs.recommended,
+    languageOptions: {
+      ecmaVersion: 2023,
+      sourceType: 'module',
+      globals: globals.browser,
+      parserOptions: { ecmaFeatures: { jsx: true } },
+    },
     plugins: {
       'react-hooks': reactHooks,
       'react-refresh': reactRefresh,
       'jsx-a11y': jsxA11y,
     },
     rules: {
+      ...js.configs.recommended.rules,
       ...reactHooks.configs.recommended.rules,
       ...jsxA11y.flatConfigs.recommended.rules,
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
-      '@typescript-eslint/consistent-type-imports': 'error',
-      // noUncheckedIndexedAccess is on, so `!` is used deliberately for
-      // indexes already proven in range (regex groups, bounded loops).
-      '@typescript-eslint/no-non-null-assertion': 'off',
+      // Core ESLint can't see JSX usage; components are PascalCase, and `m` is motion's <m.div> namespace.
+      'no-unused-vars': [
+        'error',
+        { varsIgnorePattern: '^([A-Z_]|m$)', argsIgnorePattern: '^[A-Z_]' },
+      ],
     },
   },
   {
     // Route table: lazy() page bindings are intentionally not components.
-    files: ['src/app/router.tsx'],
+    files: ['src/app/router.jsx'],
     rules: { 'react-refresh/only-export-components': 'off' },
   },
   {
-    files: ['api/**/*.ts', 'scripts/**/*', 'tests/e2e/**/*', '*.config.ts'],
+    files: ['tests/unit/**/*', 'tests/setup.js'],
+    languageOptions: { globals: { ...globals.browser, ...globals.vitest } },
+  },
+  {
+    files: ['api/**/*.js', 'scripts/**/*', 'tests/e2e/**/*', '*.config.js'],
     languageOptions: { globals: globals.node },
   },
-)
+]
