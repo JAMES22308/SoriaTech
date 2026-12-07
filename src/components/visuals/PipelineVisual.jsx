@@ -83,7 +83,7 @@ function Pipeline({ active, reduce }) {
       {/* Output record that fills in as the document is processed */}
       <div className="mt-8 grid gap-2 rounded-md border border-line bg-bg/70 p-4 font-mono text-[0.6875rem] sm:grid-cols-3">
         {[
-          { k: 'supplier', v: 'Example Ltd', at: 1 },
+          { k: 'supplier', v: 'Soria Tech', at: 1 },
           { k: 'amount', v: '$1,240.00', at: 2 },
           { k: 'status', v: 'Validated ✓', at: 3 },
         ].map((field) => {

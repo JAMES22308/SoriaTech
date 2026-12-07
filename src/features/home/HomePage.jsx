@@ -5,8 +5,13 @@ import { organisationJsonLd } from '@/lib/seo'
 import { Principles } from './Principles'
 import { ProcessPipeline } from './ProcessPipeline'
 import { ServicesStudio } from './ServicesStudio'
-import { WorkflowStudio } from './studio/WorkflowStudio'
-import { HeroWorkspace } from './workspace/HeroWorkspace'
+// Capability demo (Workflow Studio): hidden while it's redesigned. Uncomment
+// this import and <WorkflowStudio /> below to bring it back.
+// import { WorkflowStudio } from './studio/WorkflowStudio'
+import { HeroSection } from './hero/HeroSection'
+// Previous hero (interactive AI-workspace node graph). Swap <HeroSection />
+// below for <HeroWorkspace /> and uncomment this import to bring it back.
+// import { HeroWorkspace } from './workspace/HeroWorkspace'
 
 export default function HomePage() {
   return (
@@ -16,9 +21,10 @@ export default function HomePage() {
         description="Soria Tech engineers custom software, artificial intelligence and intelligent business automation for New Zealand organisations. Intelligent technology. Real business impact."
         jsonLd={{ ...organisationJsonLd(), '@id': `${site.url}/#organisation` }}
       />
-      <HeroWorkspace />
+      <HeroSection />
+      {/* <HeroWorkspace /> */}
       <ServicesStudio />
-      <WorkflowStudio />
+      {/* <WorkflowStudio /> */}
       <ProcessPipeline />
       <Principles />
       <ContactCta />

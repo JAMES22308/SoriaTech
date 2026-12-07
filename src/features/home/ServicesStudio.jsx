@@ -3,40 +3,10 @@ import { Link } from 'react-router'
 import { m, useReducedMotion } from 'motion/react'
 import { ArrowRight, Building2, Check } from 'lucide-react'
 import { services } from '@/content/services'
+import { serviceTheme } from '@/content/serviceTheme'
 import { usePauseOffscreen } from '@/hooks/usePauseOffscreen'
 
-const meta = {
-  'software-engineering': {
-    line: 'Web apps and systems built around you.',
-    status: 'deploying',
-    color: 'var(--st-accent)',
-  },
-  'artificial-intelligence': {
-    line: 'AI grounded in your own knowledge.',
-    status: 'inferring',
-    color: 'var(--st-violet)',
-  },
-  'intelligent-automation': {
-    line: 'Workflows that run themselves.',
-    status: 'running',
-    color: 'var(--st-amber)',
-  },
-  'technology-consulting': {
-    line: 'Clear advice. Practical roadmaps.',
-    status: 'planning',
-    color: 'var(--st-coral)',
-  },
-  'digital-transformation': {
-    line: 'From paper and spreadsheets to digital.',
-    status: 'migrating',
-    color: 'var(--st-blue)',
-  },
-  'system-integration': {
-    line: 'Every system, in sync.',
-    status: 'syncing',
-    color: 'var(--st-live)',
-  },
-}
+const meta = serviceTheme
 
 /* Canvas design space: centre hub with three services either side. */
 const W = 600
@@ -255,7 +225,7 @@ export function ServicesStudio() {
               <div className="px-4 pt-3">
                 <Label>Canvas</Label>
                 <p className="truncate font-mono text-[13px] font-semibold text-fg">
-                  your-business-v1
+                  soria-tech-v1
                 </p>
               </div>
 
@@ -330,7 +300,7 @@ export function ServicesStudio() {
                       <Building2 aria-hidden="true" className="size-5 text-blue" />
                       <span>
                         <span className="block font-sans text-[12px] font-semibold text-fg">
-                          Your business
+                          Soria Tech
                         </span>
                         <span className="text-[8.5px] text-fg-2">goals · data</span>
                       </span>

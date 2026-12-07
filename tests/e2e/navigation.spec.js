@@ -57,41 +57,48 @@ test('mobile menu opens, traps attention and closes on navigation and Escape', a
 
 test('the hero calls to action lead to the right pages', async ({ page, isMobile }) => {
   await page.goto('/')
-  if (isMobile) {
-    await page.locator('#main').getByRole('link', { name: 'Explore Our Solutions' }).click()
-    await expect(page).toHaveURL('/services')
+  const hero = page.locator('section[aria-labelledby="hero-title"]')
+  await hero.getByRole('link', { name: 'Explore Our Solutions' }).click()
+  await expect(page).toHaveURL('/services')
+  await page.goto('/')
+  await hero.getByRole('link', { name: "Let's Talk" }).click()
+  await expect(page).toHaveURL('/contact')
+  if (!isMobile) {
     await page.goto('/')
-    await page.locator('#main').getByRole('link', { name: "Let's Talk" }).click()
-    await expect(page).toHaveURL('/contact')
-  } else {
     await page.getByRole('banner').getByRole('link', { name: "Let's Talk" }).click()
     await expect(page).toHaveURL('/contact')
-    await page.goto('/')
-    await page.getByRole('link', { name: 'Explore our solutions' }).click()
-    await expect(page).toHaveURL('/solutions')
   }
 })
 
-test('hero workspace, services, workflow studio and simulation respond to input', async ({
-  page,
-  isMobile,
-}) => {
+test('hero, services, workflow studio and simulation respond to input', async ({ page }) => {
   await page.goto('/')
 
-  // Hero workspace: the view toggle swaps the diagram.
-  const architecture = page.getByRole('button', { name: 'System Architecture' })
-  await architecture.click()
-  await expect(architecture).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.getByText('API Platform').filter({ visible: true }).first()).toBeVisible()
-  if (!isMobile) {
-    // Desktop tools: zoom updates the readout; telemetry is labelled simulated.
-    await page
-      .getByRole('toolbar', { name: 'Workspace tools' })
-      .getByRole('button', { name: 'Zoom in' })
-      .click()
-    await expect(page.getByRole('toolbar', { name: 'Workspace tools' })).toContainText('110%')
-    await expect(page.getByText(/Simulated: illustrative data/)).toBeVisible()
-  }
+  // Hero: calls to action are present.
+  const hero = page.locator('section[aria-labelledby="hero-title"]')
+  await expect(hero.getByRole('link', { name: /Explore Our Solutions/ })).toHaveAttribute(
+    'href',
+    '/services',
+  )
+  await expect(hero.getByRole('link', { name: "Let's Talk" })).toHaveAttribute('href', '/contact')
+  // With the HeroDashboard visual restored, also check it is labelled simulated:
+  // await expect(hero.getByText('Simulated', { exact: true })).toBeVisible()
+
+  // Previous hero (HeroWorkspace) checks, kept for when it's restored. Add
+  // `isMobile` back to this test's arguments when uncommenting.
+  // // Hero workspace: the view toggle swaps the diagram.
+  // const architecture = page.getByRole('button', { name: 'System Architecture' })
+  // await architecture.click()
+  // await expect(architecture).toHaveAttribute('aria-pressed', 'true')
+  // await expect(page.getByText('API Platform').filter({ visible: true }).first()).toBeVisible()
+  // if (!isMobile) {
+  //   // Desktop tools: zoom updates the readout; telemetry is labelled simulated.
+  //   await page
+  //     .getByRole('toolbar', { name: 'Workspace tools' })
+  //     .getByRole('button', { name: 'Zoom in' })
+  //     .click()
+  //   await expect(page.getByRole('toolbar', { name: 'Workspace tools' })).toContainText('110%')
+  //   await expect(page.getByText(/Simulated: illustrative data/)).toBeVisible()
+  // }
 
   // Services studio: selecting a node updates the inspector.
   const grid = page.locator('section[aria-labelledby="services-title"]')
@@ -101,17 +108,19 @@ test('hero workspace, services, workflow studio and simulation respond to input'
     .click()
   await expect(grid.getByText('Inspector · service 06')).toBeVisible()
 
-  // Workflow Studio: select a node, run the scripted test, demo-only deploy.
-  const studio = page.locator('section[aria-labelledby="studio-title"]')
-  await studio.getByRole('button', { name: /Node 03: Validate fields/ }).click()
-  await expect(studio.getByText('Inspector · node 03')).toBeVisible()
-  await studio.getByRole('button', { name: 'Test run' }).click()
-  await expect(studio.getByText(/Last run · [\d.]+s \(simulated\)/)).toBeVisible({
-    timeout: 10_000,
-  })
-  await expect(studio.getByText('Totals and dates valid')).toBeVisible()
-  await studio.getByRole('button', { name: 'Deploy' }).click()
-  await expect(studio.getByRole('status')).toContainText('demo only')
+  // Workflow Studio: hidden on the home page while it's redesigned (see
+  // HomePage.jsx). Uncomment together with <WorkflowStudio />.
+  // // Workflow Studio: select a node, run the scripted test, demo-only deploy.
+  // const studio = page.locator('section[aria-labelledby="studio-title"]')
+  // await studio.getByRole('button', { name: /Node 03: Validate fields/ }).click()
+  // await expect(studio.getByText('Inspector · node 03')).toBeVisible()
+  // await studio.getByRole('button', { name: 'Test run' }).click()
+  // await expect(studio.getByText(/Last run · [\d.]+s \(simulated\)/)).toBeVisible({
+  //   timeout: 10_000,
+  // })
+  // await expect(studio.getByText('Totals and dates valid')).toBeVisible()
+  // await studio.getByRole('button', { name: 'Deploy' }).click()
+  // await expect(studio.getByRole('status')).toContainText('demo only')
 
   await page.goto('/')
   await grid

@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 const pages = [
-  { path: '/', h1: /^Soria Tech$/ },
+  { path: '/', h1: /^Intelligent technology\.\s*Real business impact\.$/ },
   { path: '/about', h1: /independent technology partner/ },
   { path: '/services', h1: /Engineering, intelligence and automation/ },
   { path: '/services/artificial-intelligence', h1: /Artificial Intelligence/ },
