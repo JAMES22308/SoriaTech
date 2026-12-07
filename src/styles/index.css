@@ -117,7 +117,7 @@
 
 @utility eyebrow {
   font-family: var(--st-font-mono);
-  font-size: var(--st-text-xs);
+  font-size: var(--st-text-sm);
   font-weight: 500;
   letter-spacing: var(--st-tracking-label);
   text-transform: uppercase;
