@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { m, useReducedMotion } from 'motion/react'
-import { ArrowRight, Building2, Check } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
+import { Emblem } from '@/components/brand/Emblem'
 import { services } from '@/content/services'
 import { serviceTheme } from '@/content/serviceTheme'
 import { usePauseOffscreen } from '@/hooks/usePauseOffscreen'
@@ -12,7 +13,7 @@ const meta = serviceTheme
 const W = 600
 const H = 450
 const NODE = { w: 172, h: 76 }
-const HUB = { x: 222, y: 183, w: 156, h: 84 }
+const HUB = { x: 245, y: 170, w: 110, h: 110 }
 const pos = [
   { x: 8, y: 20 },
   { x: 8, y: 187 },
@@ -201,7 +202,7 @@ export function ServicesStudio() {
                         type="button"
                         onClick={() => select(i)}
                         aria-pressed={on}
-                        className={`flex w-full items-center gap-2 rounded-md border px-2 py-1.5 text-left text-[11.5px] transition-colors ${on ? 'text-fg' : 'border-[#1d3338] bg-[#0b1a1f] text-fg-2 hover:text-fg'}`}
+                        className={`flex h-11 w-full items-center gap-2 rounded-md border px-2 text-left text-[11.5px] transition-colors ${on ? 'text-fg' : 'border-[#1d3338] bg-[#0b1a1f] text-fg-2 hover:text-fg'}`}
                         style={
                           on
                             ? {
@@ -216,7 +217,7 @@ export function ServicesStudio() {
                           className="size-3 shrink-0 rounded-[3px]"
                           style={{ background: c }}
                         />
-                        <span className="flex-1 leading-tight">{s.title}</span>
+                        <span className="line-clamp-2 flex-1 leading-tight">{s.title}</span>
                       </button>
                     </li>
                   )
@@ -297,23 +298,20 @@ export function ServicesStudio() {
                       )
                     })}
                   </svg>
-                  {/* Hub */}
+                  {/* Hub: the Soria Tech emblem as the source of all six services */}
                   <div
-                    className="st-core-node absolute overflow-hidden rounded-lg border bg-[rgb(10_26_52/92%)] font-mono"
+                    className="absolute grid place-items-center"
                     style={{ left: HUB.x, top: HUB.y, width: HUB.w, height: HUB.h }}
                   >
-                    <span className="flex h-5 items-center justify-between bg-blue px-2 text-[8.5px] font-semibold tracking-[0.12em] text-[#06120f] uppercase">
-                      <span>Core</span>
-                      <span>00</span>
-                    </span>
-                    <span className="flex items-center gap-2 px-2.5 py-2">
-                      <Building2 aria-hidden="true" className="size-5 text-blue" />
-                      <span>
-                        <span className="block font-sans text-[12px] font-semibold text-fg">
-                          Soria Tech
-                        </span>
-                        <span className="text-[8.5px] text-fg-2">goals · data</span>
-                      </span>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -inset-8 rounded-full bg-[radial-gradient(circle,rgb(66_232_213/22%),transparent_65%)]"
+                    />
+                    <span className="st-core-node relative grid size-full place-items-center rounded-full border bg-[rgb(10_26_52/92%)]">
+                      <Emblem
+                        title="Soria Tech"
+                        className="h-[58px] w-auto drop-shadow-[0_0_12px_rgb(66_232_213/55%)]"
+                      />
                     </span>
                   </div>
                   {services.map((s, i) => (
