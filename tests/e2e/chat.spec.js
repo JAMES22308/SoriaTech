@@ -44,8 +44,11 @@ test('chat falls back to the offline page finder when the assistant is unavailab
   await page.getByRole('button', { name: 'Chat with us' }).click()
   const chat = page.getByRole('dialog', { name: 'Chat with Soria Tech' })
   await chat.getByRole('button', { name: 'How do I get a quote?' }).click()
-  await expect(chat.getByRole('log').getByRole('link', { name: 'Contact' }).first()).toBeVisible()
-  await expect(chat.getByText('Page finder')).toBeVisible()
+  const log = chat.getByRole('log')
+  // A real answer (how pricing works), not just a list of pages, plus a link to Contact.
+  await expect(log).toContainText('proposal with scope and cost')
+  await expect(log.locator('a[href="/contact"]').first()).toBeVisible()
+  await expect(chat.getByText('Quick answers', { exact: true })).toBeVisible()
 
   await page.keyboard.press('Escape')
   await expect(chat).toBeHidden()

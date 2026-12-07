@@ -7,7 +7,7 @@ import { offlineReply } from './offline'
 
 const SUGGESTIONS = [
   'What services do you offer?',
-  'Can you automate our admin work?',
+  'Can you explain business automation?',
   'Do you build AI assistants?',
   'How do I get a quote?',
 ]
@@ -41,10 +41,13 @@ export default function ChatPanel({ id, chat, setChat, onClose }) {
     return () => document.removeEventListener('keydown', onKey)
   }, [onClose])
 
-  // Keep the newest message in view.
+  // Keep the newest exchange in view, but show a long reply from its start:
+  // the visitor's question stays at the top and the answer reads downwards.
   useEffect(() => {
     const log = logRef.current
-    if (log) log.scrollTop = log.scrollHeight
+    if (!log) return
+    const question = [...log.querySelectorAll('[data-role="user"]')].at(-1)
+    log.scrollTop = question ? question.offsetTop - 12 : log.scrollHeight
   }, [messages])
 
   const update = (fn) => setChat((c) => ({ ...c, ...fn(c) }))
@@ -119,7 +122,7 @@ export default function ChatPanel({ id, chat, setChat, onClose }) {
         <div className="min-w-0 flex-1">
           <h2 className="text-sm leading-tight font-semibold text-fg">Soria Tech assistant</h2>
           <p className="font-mono text-[10px] tracking-[0.12em] text-fg-3 uppercase">
-            {offline ? 'Page finder' : 'Ask about our services'}
+            {offline ? 'Quick answers' : 'Ask about our services'}
           </p>
         </div>
         <button
@@ -138,11 +141,11 @@ export default function ChatPanel({ id, chat, setChat, onClose }) {
         role="log"
         aria-live="polite"
         aria-busy={pending}
-        className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4 text-[13.5px] leading-relaxed"
+        className="relative flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4 text-[13.5px] leading-relaxed"
       >
         {messages.map((m, i) =>
           m.role === 'user' ? (
-            <div key={i} className="flex justify-end">
+            <div key={i} data-role="user" className="flex justify-end">
               <p className="max-w-[85%] rounded-lg rounded-br-sm bg-accent/15 px-3 py-2 whitespace-pre-wrap text-fg">
                 <span className="sr-only">You: </span>
                 {m.content}
@@ -215,7 +218,7 @@ export default function ChatPanel({ id, chat, setChat, onClose }) {
         </div>
         <p className="mt-2 px-1 text-[10.5px] leading-snug text-fg-3">
           {offline
-            ? 'Live answers are unavailable, so I suggest pages instead.'
+            ? 'Quick answers from our website. For anything specific, use Contact.'
             : 'AI assistant: answers can be wrong. For project details, use Contact.'}
         </p>
       </form>

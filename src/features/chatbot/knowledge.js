@@ -21,7 +21,7 @@ const articles = allArticles.filter((a) => !a.draft)
 
 /** Extra words that point to each service page (used by the offline helper). */
 const serviceKeywords = {
-  'software-engineering': ['software', 'app', 'web app', 'website', 'system', 'develop', 'code'],
+  'software-engineering': ['software', 'app', 'web app', 'website', 'develop', 'code', 'bespoke'],
   'artificial-intelligence': [
     'ai',
     'artificial intelligence',
@@ -49,7 +49,18 @@ const serviceKeywords = {
     'migrate',
     'cloud',
   ],
-  'system-integration': ['integrate', 'integration', 'api', 'connect', 'sync', 'xero', 'crm'],
+  'system-integration': [
+    'integrate',
+    'integration',
+    'api',
+    'connect',
+    'sync',
+    'xero',
+    'crm',
+    'talk to each other',
+    'disconnected',
+    'double entry',
+  ],
 }
 
 /** Every page a visitor can be sent to, with words that suggest it. */

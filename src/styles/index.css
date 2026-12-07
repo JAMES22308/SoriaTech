@@ -250,6 +250,36 @@
   animation: st-chat-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.st-chat-nudge {
+  transform: translateX(8px) scale(0.96);
+  transform-origin: right center;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.st-chat-nudge[data-visible='true'] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+@keyframes st-wave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10%,
+  30% {
+    transform: rotate(14deg);
+  }
+  20%,
+  40% {
+    transform: rotate(-8deg);
+  }
+}
+
 .st-chat-dot {
   animation: st-chat-dot 1.2s ease-in-out infinite;
 }
