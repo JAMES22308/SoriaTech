@@ -45,6 +45,37 @@ The form never pretends to send. To turn on real delivery:
 Another provider (Postmark, SES, a CRM webhook) only needs the `fetch` call
 in `api/contact.js` changed.
 
+## Chat assistant
+
+The chat button (bottom right of every page) answers visitor questions with
+Claude and links them to the right page. It runs as the Vercel Function
+`api/chat.js`.
+
+1. Create an API key in the Claude Console (console.anthropic.com).
+2. In Vercel, add the server-only environment variables:
+   - `ANTHROPIC_API_KEY`: the key (never prefix it with `VITE_`)
+   - `CHAT_ALLOWED_ORIGINS`: e.g. `https://www.soriatech.co.nz` (falls back to
+     `CONTACT_ALLOWED_ORIGINS`)
+3. Redeploy.
+
+Until the key is set, `/api/chat` returns 503 and the widget works as an
+offline "page finder" that matches questions to pages by keyword.
+
+**What it knows.** The assistant answers only from the site's own content.
+`npm run chat:knowledge` builds `api/_lib/chat-knowledge.js` from
+`src/content` and `src/config/site.js`; it runs automatically before
+`npm run dev` and `npm run build`. Commit the regenerated file after editing
+content.
+
+**Local development.** Put `ANTHROPIC_API_KEY=...` in `.env.local` (git-ignored)
+and run `npm run dev`; the dev server runs the functions in `/api` itself.
+
+**Cost and limits.** It uses `claude-opus-5-5` at low effort, keeps the last
+12 messages of a conversation, and allows 30 requests per IP every 10 minutes
+(in memory, per instance). Set a monthly spend limit for the key in the Claude
+Console. If Claude declines a request, the API automatically retries it on a
+fallback model (`fallbacks: "default"`).
+
 ## Other static hosts
 
 `npm run build` produces a static site in `dist/`. Any host works if it

@@ -2,6 +2,7 @@ import { Suspense, useEffect, useRef, useState } from 'react'
 import { ScrollRestoration, useLocation, useOutlet } from 'react-router'
 import { LazyMotion, MotionConfig, m } from 'motion/react'
 import { pageTransition } from '@/components/motion/variants'
+import { ChatWidget } from '@/features/chatbot/ChatWidget'
 import { Footer } from './Footer'
 import { Header } from './Header'
 import { SkipLink } from './SkipLink'
@@ -69,6 +70,7 @@ export function RootLayout() {
             <Footer />
           </Suspense>
         </div>
+        <ChatWidget />
         <ScrollRestoration />
       </MotionConfig>
     </LazyMotion>
