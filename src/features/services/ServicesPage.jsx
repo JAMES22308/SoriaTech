@@ -124,7 +124,7 @@ function ServicesHero() {
           className="flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] tracking-[0.16em] text-fg-3 uppercase"
         >
           <p>
-            <span className="text-accent">/ Services · 06</span>
+            <span className="text-sm tracking-[0.14em] text-accent">/ Services</span>
             <span className="ml-4">What we build</span>
           </p>
           <p>
@@ -175,14 +175,16 @@ function ServiceSection({ service, index }) {
     <section
       id={service.slug}
       aria-labelledby={titleId}
-      className={`relative scroll-mt-20 overflow-hidden outline-none border-b border-node-line py-12 lg:py-16 ${index % 2 ? 'bg-bg-2' : 'bg-[#051116]'}`}
+      className={`relative scroll-mt-20 overflow-hidden border-b border-node-line py-12 outline-none lg:py-16 ${index % 2 ? 'bg-bg-2' : 'bg-[#051116]'}`}
     >
       <Backdrop glow={tint(color, 9)} />
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-6 lg:px-10">
         {/* Meta bar */}
         <div className="grid items-center gap-3 font-mono text-[10px] tracking-[0.16em] text-fg-3 uppercase md:grid-cols-[1fr_auto_1fr]">
           <p>
-            <span style={{ color }}>/ Service · {n}</span>
+            <span className="text-sm tracking-[0.14em]" style={{ color }}>
+              / Service
+            </span>
             <span className="ml-4">{status}</span>
           </p>
           <h2

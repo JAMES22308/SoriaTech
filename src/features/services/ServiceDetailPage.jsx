@@ -40,7 +40,7 @@ function Heading({ id, eyebrow, title, note, color }) {
   return (
     <Reveal className="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p className="font-mono text-[11px] tracking-[0.16em] uppercase" style={{ color }}>
+        <p className="font-mono text-sm tracking-[0.14em] uppercase" style={{ color }}>
           <span aria-hidden="true">/ </span>
           {eyebrow}
         </p>

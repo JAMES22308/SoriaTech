@@ -145,7 +145,7 @@ export function ServicesStudio() {
         {/* Meta bar */}
         <div className="grid items-center gap-3 font-mono text-[10px] tracking-[0.16em] text-fg-3 uppercase md:grid-cols-[1fr_auto_1fr]">
           <p>
-            <span className="text-accent">/ Services · 06</span>
+            <span className="text-sm tracking-[0.14em] text-accent">/ Services</span>
             <span className="ml-4">What we build</span>
           </p>
           <h2
