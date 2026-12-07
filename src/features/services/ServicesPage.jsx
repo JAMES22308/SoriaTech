@@ -37,6 +37,26 @@ function Backdrop({ glow }) {
   )
 }
 
+/**
+ * Scroll to a service section ourselves instead of letting the browser follow
+ * the `#hash` link. A native hash jump adds a history entry that React Router
+ * sees as a "POP" navigation with no key, so <ScrollRestoration> restores a
+ * stale saved position for it. That races the browser's own jump, and in some
+ * browsers the stale position wins, landing on the wrong service. Updating the
+ * URL with replaceState keeps the router's state and never fires popstate.
+ */
+function jumpTo(event, id) {
+  const target = document.getElementById(id)
+  if (!target || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+  window.history.replaceState(window.history.state, '', `#${id}`)
+  // Keep keyboard / screen reader users in step with the scroll.
+  target.setAttribute('tabindex', '-1')
+  target.focus({ preventScroll: true })
+}
+
 /** Service node card (same anatomy as the home studio nodes), linking to its section. */
 function ServiceJump({ service, index }) {
   const { color, status } = serviceTheme[service.slug]
@@ -45,6 +65,7 @@ function ServiceJump({ service, index }) {
     <m.li variants={rise}>
       <a
         href={`#${service.slug}`}
+        onClick={(e) => jumpTo(e, service.slug)}
         className="group block overflow-hidden rounded-lg border font-mono transition-[box-shadow,border-color] duration-300 hover:shadow-[0_0_22px_var(--glow)]"
         style={{
           '--glow': tint(color, 40),
@@ -154,7 +175,7 @@ function ServiceSection({ service, index }) {
     <section
       id={service.slug}
       aria-labelledby={titleId}
-      className={`relative scroll-mt-20 overflow-hidden border-b border-node-line py-12 lg:py-16 ${index % 2 ? 'bg-bg-2' : 'bg-[#051116]'}`}
+      className={`relative scroll-mt-20 overflow-hidden outline-none border-b border-node-line py-12 lg:py-16 ${index % 2 ? 'bg-bg-2' : 'bg-[#051116]'}`}
     >
       <Backdrop glow={tint(color, 9)} />
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-6 lg:px-10">

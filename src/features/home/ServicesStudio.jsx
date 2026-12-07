@@ -89,14 +89,18 @@ export function ServicesStudio() {
   const paused = usePauseOffscreen(ref)
   const [index, setIndex] = useState(0)
   const [touched, setTouched] = useState(false)
+  // Hold the current service while the visitor is pointing at or focused in
+  // the section, so "View service" never changes under the cursor.
+  const [hovering, setHovering] = useState(false)
+  const [focused, setFocused] = useState(false)
   const canvasRef = useRef(null)
   const [fit, setFit] = useState(1)
 
   useEffect(() => {
-    if (touched || paused || reduce) return undefined
+    if (touched || paused || reduce || hovering || focused) return undefined
     const id = window.setInterval(() => setIndex((i) => (i + 1) % services.length), 3800)
     return () => window.clearInterval(id)
-  }, [touched, paused, reduce])
+  }, [touched, paused, reduce, hovering, focused])
 
   useEffect(() => {
     const el = canvasRef.current
@@ -122,6 +126,12 @@ export function ServicesStudio() {
       ref={ref}
       aria-labelledby="services-title"
       data-paused={paused}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setHovering(true)}
+      onPointerLeave={() => setHovering(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false)
+      }}
       className="relative overflow-hidden border-b border-node-line bg-[#051116] py-10 lg:py-14"
     >
       <div
