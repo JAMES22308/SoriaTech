@@ -9,6 +9,10 @@ import { useInView, useReducedMotion } from 'motion/react'
 export function VisualFrame({ label, caption, children, className = '' }) {
   const ref = useRef(null)
   const inView = useInView(ref, { margin: '-10% 0px -10% 0px' })
+  // Latches true the first time the frame is seen. Entrance animations key off
+  // this (observed on the HTML <figure>) rather than per-element whileInView on
+  // SVG children, which iOS Safari does not reliably report as intersecting.
+  const seen = useInView(ref, { once: true, amount: 0.15 })
   const reduce = useReducedMotion() ?? false
   return (
     <figure
@@ -27,7 +31,7 @@ export function VisualFrame({ label, caption, children, className = '' }) {
         </span>
       </div>
       <div className="relative" role="img" aria-label={caption ?? label}>
-        {children({ active: inView && !reduce, reduce })}
+        {children({ active: inView && !reduce, seen: seen || reduce, reduce })}
       </div>
     </figure>
   )

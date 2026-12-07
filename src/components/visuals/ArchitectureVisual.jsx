@@ -218,7 +218,7 @@ export function ArchitectureVisual() {
       label="system.architecture"
       caption="Animated diagram: software modules assembling into a connected system architecture"
     >
-      {({ active, reduce }) => (
+      {({ active, seen, reduce }) => (
         <svg viewBox={`0 0 ${W} ${H}`} className="block w-full">
           {links.map((l, i) => (
             <g key={l.d}>
@@ -229,8 +229,7 @@ export function ArchitectureVisual() {
                 style={{ stroke: l.color }}
                 strokeOpacity="0.75"
                 initial={{ pathLength: reduce ? 1 : 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={{ once: true }}
+                animate={{ pathLength: seen ? 1 : 0 }}
                 transition={{ duration: 0.5, ease, delay: 0.7 + i * 0.08 }}
               />
               <circle cx={l.sx} cy={l.sy} r="2.5" style={{ fill: l.color }} />
@@ -251,8 +250,7 @@ export function ArchitectureVisual() {
             <m.g
               key={mod.id}
               initial={reduce ? false : { opacity: 0, x: mod.from[0], y: mod.from[1] }}
-              whileInView={{ opacity: 1, x: 0, y: 0 }}
-              viewport={{ once: true }}
+              animate={seen ? { opacity: 1, x: 0, y: 0 } : undefined}
               transition={{ duration: 0.6, ease, delay: i * 0.07 }}
             >
               <Node mod={mod} index={i} />
